@@ -1,0 +1,1359 @@
+
+<!DOCTYPE html>Ai Make 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gboard Style Blue Keyboard</title>
+<style>
+  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 12px;
+    font-family: "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #1d4ed8 0%, #0b1933 65%, #060e1f 100%);
+  }
+  .phone-wrap {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .editor-card {
+    background: rgba(11, 27, 58, 0.92);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  .editor-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    color: #93c5fd;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .mini-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .mini-btn {
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    background: #132d5e;
+    color: #e0f2fe;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-btn:active { background: #3b82f6; color: #fff; }
+  #display {
+    width: 100%;
+    min-height: 76px;
+    border: 1.5px solid #38bdf8;
+    border-radius: 14px;
+    background: #071329;
+    color: #f8fafc;
+    font-size: 19px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    outline: none;
+    resize: vertical;
+    user-select: text;
+  }
+
+  /* Gboard-like Blue Keyboard */
+  .gboard {
+    background: linear-gradient(180deg, #102a5c 0%, #0b1e45 100%);
+    border: 1px solid rgba(125, 211, 252, 0.25);
+    border-radius: 22px 22px 16px 16px;
+    padding: 8px 8px 10px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+  }
+  .toolbar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    padding: 2px 4px 8px;
+  }
+  .tool-btn {
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: #dbeafe;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tool-btn:active, .tool-btn.active {
+    background: rgba(56, 189, 248, 0.22);
+    color: #7dd3fc;
+  }
+  .tool-btn.listening {
+    background: #2563eb;
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+  }
+  .undo-pill {
+    width: 38px;
+    height: 34px;
+    border-radius: 14px;
+    background: rgba(37, 99, 235, 0.28);
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    color: #eff6ff;
+    font-size: 18px;
+    justify-self: end;
+  }
+
+  .keys-area {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    padding: 2px 0 6px;
+  }
+  .key {
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: #f0f9ff;
+    font-size: 19px;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s ease, transform 0.06s ease;
+  }
+  .key:active {
+    background: rgba(56, 189, 248, 0.32);
+    transform: scale(0.94);
+  }
+  .key-del {
+    color: #bae6fd;
+    background: rgba(14, 165, 233, 0.16);
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  .bottom-bar {
+    display: grid;
+    grid-template-columns: 1.35fr 0.75fr 0.85fr 2.4fr 1.15fr 1.25fr;
+    gap: 6px;
+    align-items: center;
+    margin-top: 4px;
+  }
+  .pill-btn {
+    height: 42px;
+    border: none;
+    border-radius: 999px;
+    background: #173a7a;
+    color: #e0f2fe;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pill-btn:active, .pill-btn.active {
+    background: #38bdf8;
+    color: #061830;
+  }
+  .icon-flat {
+    height: 42px;
+    border: none;
+    background: transparent;
+    color: #bae6fd;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+  .icon-flat:active { background: rgba(56, 189, 248, 0.2); }
+  .space-pill {
+    height: 42px;
+    border: none;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #0b2559;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .space-pill:active { background: #bae6fd; }
+  .cursor-box {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #93c5fd;
+    font-size: 14px;
+  }
+  .cursor-btn {
+    border: none;
+    background: transparent;
+    color: #bfdbfe;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .enter-pill {
+    height: 42px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+  }
+  .enter-pill:active { transform: scale(0.96); }
+
+  .status-line {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 11px;
+    color: #93c5fd;
+  }
+  .gesture-bar {
+    width: 115px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(224, 242, 254, 0.55);
+    margin: 8px auto 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-wrap">
+  <div class="editor-card">
+    <div class="editor-top">
+      <span id="modeBadge">বাংলা • Gboard Blue</span>
+      <div class="mini-actions">
+        <button class="mini-btn" onclick="pasteText()">Paste</button>
+        <button class="mini-btn" onclick="copyText()">Copy</button>
+        <button class="mini-btn" onclick="clearText()">Clear</button>
+      </div>
+    </div>
+    <textarea id="display" placeholder="এখানে টাইপ করুন বা ভয়েস চাপুন..."></textarea>
+  </div>
+
+  <div class="gboard">
+    <div class="toolbar">
+      <button class="tool-btn" title="Quick Menu" onclick="toggleSym()">::</button>
+      <button class="tool-btn" id="topEmojiBtn" title="Emoji" onclick="toggleEmoji()">☺</button>
+      <button class="tool-btn" id="micBtn" title="Voice" onclick="toggleVoice()">🎙</button>
+      <button class="tool-btn" title="Stickers" onclick="insertText('✨')">🖼</button>
+      <button class="tool-btn undo-pill" title="Undo" onclick="undoText()">↩</button>
+    </div>
+
+    <div class="keys-area" id="keysArea"></div>
+
+    <div class="bottom-bar">
+      <button class="pill-btn" id="symBtn" onclick="toggleSym()">?১২৩</button>
+      <button class="icon-flat" onclick="toggleEmoji()">☺</button>
+      <button class="icon-flat" onclick="switchLang()">🌐</button>
+      <button class="space-pill" id="spaceBtn" onclick="insertText(' ')">বাংলা</button>
+      <div class="cursor-box">
+        <button class="cursor-btn" onclick="moveCursor(-1)">◀</button>
+        <span>|</span>
+        <button class="cursor-btn" onclick="moveCursor(1)">▶</button>
+      </div>
+      <button class="enter-pill" onclick="insertText('\n')">↵</button>
+    </div>
+
+    <div class="status-line" id="statusLine">গ্লোব বাটনে বাংলা/ইংরেজি বদলান • ভয়েসের জন্য Chrome/HTTPS প্রয়োজন</div>
+    <div class="gesture-bar"></div>
+  </div>
+</div>
+
+<script>
+  const layouts = {
+    bn: [
+      'অ','আ','ই','ঈ','উ','ঊ','এ','ঐ','ও','ঔ',
+      'ক','খ','গ','ঘ','ঙ','চ','ছ','জ','ঝ','ঞ',
+      'ট','ঠ','ড','ঢ','ণ','ত','থ','দ','ধ','ন',
+      'প','ফ','ব','ভ','ম','য','র','ল','শ','ষ',
+      'স','হ','ড়','ঢ়','য়','ৎ','ং','ঃ','ঁ','্',
+      'া','ি','ী','ু','ূ','ৃ','ে','ৈ','ো','ৌ'
+    ],
+    en: [
+      'q','w','e','r','t','y','u','i','o','p',
+      'a','s','d','f','g','h','j','k','l','@',
+      'z','x','c','v','b','n','m',',','.','?',
+      '1','2','3','4','5','6','7','8','9','0'
+    ],
+    sym: [
+      '১','২','৩','৪','৫','৬','৭','৮','৯','০',
+      '1','2','3','4','5','6','7','8','9','0',
+      '!','@','#','$','%','^','&','*','(',')',
+      '-','_','=','+','/','\\','|',':',';','\'',
+      '"','<','>','[',']','{','}','~','`','।'
+    ],
+    emoji: [
+      '😀','😂','🥰','😎','🤩','🤔','😭','😡','👍','👎',
+      '🙏','👏','💪','🔥','❤️','💙','✨','🎉','🚀','💯',
+      '✅','⚡','🌙','☀️','⚽','🏆','🎯','📌','💬','🤖'
+    ]
+  };
+
+  let mode = 'bn';
+  let lang = 'bn';
+  let historyStack = [];
+
+  const display = document.getElementById('display');
+  const keysArea = document.getElementById('keysArea');
+  const spaceBtn = document.getElementById('spaceBtn');
+  const modeBadge = document.getElementById('modeBadge');
+  const symBtn = document.getElementById('symBtn');
+  const topEmojiBtn = document.getElementById('topEmojiBtn');
+  const micBtn = document.getElementById('micBtn');
+  const statusLine = document.getElementById('statusLine');
+
+  function pushHistory() {
+    historyStack.push(display.value);
+    if (historyStack.length > 40) historyStack.shift();
+  }
+
+  function renderKeys() {
+    keysArea.innerHTML = '';
+    const list = layouts[mode];
+    list.forEach(ch => {
+      const btn = document.createElement('button');
+      btn.className = 'key';
+      btn.textContent = ch;
+      btn.onclick = () => insertText(ch);
+      keysArea.appendChild(btn);
+    });
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'key key-del';
+    delBtn.textContent = '⌫';
+    delBtn.style.gridColumn = 'span 2';
+    delBtn.onclick = backspace;
+    keysArea.appendChild(delBtn);
+
+    spaceBtn.textContent = lang === 'bn' ? 'বাংলা' : 'English';
+    symBtn.classList.toggle('active', mode === 'sym');
+    topEmojiBtn.classList.toggle('active', mode === 'emoji');
+
+    const names = {
+      bn: 'বাংলা • Gboard Blue',
+      en: 'English • Gboard Blue',
+      sym: '?১২৩ / চিহ্ন • Gboard Blue',
+      emoji: 'ইমোজি • Gboard Blue'
+    };
+    modeBadge.textContent = names[mode];
+  }
+
+  function insertText(text) {
+    pushHistory();
+    const s = display.selectionStart ?? display.value.length;
+    const e = display.selectionEnd ?? display.value.length;
+    display.value = display.value.slice(0, s) + text + display.value.slice(e);
+    display.focus();
+    const pos = s + text.length;
+    display.setSelectionRange(pos, pos);
+  }
+
+  function backspace() {
+    pushHistory();
+    const s = display.selectionStart ?? display.value.length;
+    const e = display.selectionEnd ?? display.value.length;
+    if (s !== e) {
+      display.value = display.value.slice(0, s) + display.value.slice(e);
+      display.setSelectionRange(s, s);
+    } else if (s > 0) {
+      display.value = display.value.slice(0, s - 1) + display.value.slice(e);
+      display.setSelectionRange(s - 1, s - 1);
+    }
+    display.focus();
+  }
+
+  function undoText() {
+    if (!historyStack.length) return;
+    display.value = historyStack.pop();
+    display.focus();
+    statusLine.textContent = 'Undo সম্পন্ন হয়েছে।';
+  }
+
+  function moveCursor(delta) {
+    const pos = Math.max(0, Math.min(display.value.length, (display.selectionStart ?? display.value.length) + delta));
+    display.focus();
+    display.setSelectionRange(pos, pos);
+  }
+
+  function switchLang() {
+    lang = lang === 'bn' ? 'en' : 'bn';
+    mode = lang;
+    renderKeys();
+  }
+
+  function toggleSym() {
+    mode = mode === 'sym' ? lang : 'sym';
+    renderKeys();
+  }
+
+  function toggleEmoji() {
+    mode = mode === 'emoji' ? lang : 'emoji';
+    renderKeys();
+  }
+
+  function clearText() {
+    pushHistory();
+    display.value = '';
+    display.focus();
+  }
+
+  async function copyText() {
+    if (!display.value) return;
+    try {
+      await navigator.clipboard.writeText(display.value);
+      statusLine.textContent = 'কপি হয়েছে!';
+    } catch {
+      display.select();
+      document.execCommand('copy');
+      statusLine.textContent = 'কপি হয়েছে!';
+    }
+  }
+
+  async function pasteText() {
+    try {
+      const txt = await navigator.clipboard.readText();
+      insertText(txt);
+      statusLine.textContent = 'পেস্ট হয়েছে!';
+    } catch {
+      statusLine.textContent = 'বক্সে চেপে ধরে Paste করুন।';
+    }
+  }
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  let listening = false;
+
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.interimResults = false;
+    recognition.onresult = (e) => {
+      const spoken = e.results[0][0].transcript;
+      insertText((display.value && !display.value.endsWith(' ') ? ' ' : '') + spoken);
+      statusLine.textContent = 'ভয়েস থেকে লেখা যুক্ত হয়েছে।';
+    };
+    recognition.onerror = () => {
+      statusLine.textContent = 'মাইক্রোফোন অনুমতি বা নেটওয়ার্ক চেক করুন।';
+    };
+    recognition.onend = () => {
+      listening = false;
+      micBtn.classList.remove('listening');
+    };
+  }
+
+  function toggleVoice() {
+    if (!recognition) {
+      statusLine.textContent = 'এই ব্রাউজারে ভয়েস টাইপিং সাপোর্ট নেই।';
+      return;
+    }
+    if (listening) {
+      recognition.stop();
+      return;
+    }
+    recognition.lang = lang === 'bn' ? 'bn-BD' : 'en-US';
+    listening = true;
+    micBtn.classList.add('listening');
+    statusLine.textContent = lang === 'bn' ? 'বাংলায় বলুন...' : 'Speak in English...';
+    recognition.start();
+  }
+
+  renderKeys();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grok Blue AI + Keyboard</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #1d4ed8 0%, #091733 65%, #040b18 100%);
+    color: #f0f9ff;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+  }
+  .app {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card {
+    background: rgba(11, 29, 64, 0.92);
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.45);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand { font-weight: 700; font-size: 16px; color: #7dd3fc; }
+  .controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .input-sm, .select-sm {
+    background: #071329;
+    color: #e0f2fe;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 12px;
+    outline: none;
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #fff;
+  }
+  .btn.ghost {
+    background: #132d5e;
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    color: #bae6fd;
+  }
+  .btn.active { background: #38bdf8; color: #05162b; }
+
+  .chat-box {
+    height: 270px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    background: #071329;
+    border-radius: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    margin-top: 8px;
+  }
+  .msg {
+    max-width: 86%;
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .msg.user { align-self: flex-end; background: #1d4ed8; color: #fff; }
+  .msg.ai { align-self: flex-start; background: #122a57; border: 1px solid rgba(125,211,252,0.25); }
+  .msg img { max-width: 180px; border-radius: 10px; display: block; margin-top: 6px; }
+
+  .composer { display: flex; gap: 6px; margin-top: 8px; align-items: flex-end; }
+  #promptInput {
+    flex: 1;
+    min-height: 54px;
+    max-height: 120px;
+    background: #071329;
+    color: #fff;
+    border: 1.5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-size: 15px;
+    outline: none;
+    resize: vertical;
+  }
+  .preview-img { max-height: 64px; border-radius: 8px; display: none; margin-top: 6px; }
+
+  /* Blue Gboard Style */
+  .gboard {
+    background: linear-gradient(180deg, #102a5c 0%, #0b1e45 100%);
+    border: 1px solid rgba(125, 211, 252, 0.25);
+    border-radius: 20px;
+    padding: 8px;
+  }
+  .keys-area { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .key {
+    height: 38px;
+    border: none;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.05);
+    color: #f0f9ff;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .key:active { background: #38bdf8; color: #05162b; }
+  .bottom-bar { display: grid; grid-template-columns: 1fr 1fr 2.4fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .pill { height: 38px; border: none; border-radius: 999px; font-weight: 700; cursor: pointer; background: #173a7a; color: #e0f2fe; }
+  .space { background: #eff6ff; color: #0b2559; }
+  .send-pill { background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; }
+  .status { font-size: 11px; color: #93c5fd; margin-top: 6px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="card">
+    <div class="header">
+      <div class="brand">⚡ Grok Blue AI</div>
+      <div class="controls">
+        <input class="input-sm" id="apiKeyInput" type="password" placeholder="xAI API Key (ঐচ্ছিক)">
+        <select class="select-sm" id="modeSelect">
+          <option value="assist">ব্যক্তিগত সাহায্য</option>
+          <option value="translate_bn">অনুবাদ → বাংলা</option>
+          <option value="translate_en">অনুবাদ → English</option>
+        </select>
+        <button class="btn ghost" id="ttsBtn" onclick="toggleTTS()">🔊 ভয়েস অন</button>
+        <button class="btn ghost" onclick="clearMemory()">হিস্ট্রি মুছুন</button>
+      </div>
+    </div>
+
+    <div class="chat-box" id="chatBox"></div>
+    <img id="imgPreview" class="preview-img" alt="Preview">
+
+    <div class="composer">
+      <textarea id="promptInput" placeholder="লিখুন, ছবি দিন বা ভয়েসে কথা বলুন..."></textarea>
+      <div style="display:flex; flex-direction:column; gap:5px;">
+        <button class="btn ghost" onclick="document.getElementById('imgInput').click()">📷 ছবি</button>
+        <button class="btn ghost" id="micBtn" onclick="toggleVoice()">🎙️</button>
+      </div>
+    </div>
+    <input type="file" id="imgInput" accept="image/*" capture="environment" hidden onchange="handleImage(event)">
+  </div>
+
+  <div class="gboard">
+    <div class="keys-area" id="keysArea"></div>
+    <div class="bottom-bar">
+      <button class="pill" onclick="switchLang()">🌐 বাং/EN</button>
+      <button class="pill" onclick="toggleEmoji()">😊</button>
+      <button class="pill space" id="spaceBtn" onclick="insertText(' ')">বাংলা</button>
+      <button class="pill" onclick="backspace()">⌫</button>
+      <button class="pill send-pill" onclick="sendMessage()">Send</button>
+    </div>
+    <div class="status" id="status">দৈনন্দিন কাজের হিস্ট্রি লোকাল মেমরিতে সংরক্ষিত হচ্ছে।</div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'grok_blue_ai_history_v1';
+  const layouts = {
+    bn: ['অ','আ','ই','ঈ','উ','ঊ','এ','ঐ','ও','ঔ','ক','খ','গ','ঘ','ঙ','চ','ছ','জ','ঝ','ঞ','ট','ঠ','ড','ঢ','ণ','ত','থ','দ','ধ','ন','প','ফ','ব','ভ','ম','য','র','ল','শ','ষ','স','হ','ড়','ঢ়','য়','ৎ','ং','ঃ','ঁ','্','া','ি','ী','ু','ূ','ৃ','ে','ৈ','ো','ৌ'],
+    en: ['q','w','e','r','t','y','u','i','o','p','a','s','d','f','g','h','j','k','l','@','z','x','c','v','b','n','m',',','.','?','1','2','3','4','5','6','7','8','9','0'],
+    emoji: ['😀','😂','🥰','😎','🤔','🙏','🔥','❤️','💙','✨','🚀','💯','✅','📷','🎙️','🌐']
+  };
+
+  let lang = 'bn';
+  let showEmoji = false;
+  let ttsEnabled = true;
+  let attachedImageBase64 = null;
+  let history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+  const chatBox = document.getElementById('chatBox');
+  const promptInput = document.getElementById('promptInput');
+  const keysArea = document.getElementById('keysArea');
+  const statusEl = document.getElementById('status');
+
+  fu
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gboard Style Blue Keyboard</title>
+<style>
+  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 12px;
+    font-family: "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #1d4ed8 0%, #0b1933 65%, #060e1f 100%);
+  }
+  .phone-wrap {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .editor-card {
+    background: rgba(11, 27, 58, 0.92);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  .editor-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    color: #93c5fd;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .mini-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .mini-btn {
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    background: #132d5e;
+    color: #e0f2fe;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-btn:active { background: #3b82f6; color: #fff; }
+  #display {
+    width: 100%;
+    min-height: 76px;
+    border: 1.5px solid #38bdf8;
+    border-radius: 14px;
+    background: #071329;
+    color: #f8fafc;
+    font-size: 19px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    outline: none;
+    resize: vertical;
+    user-select: text;
+  }
+
+  /* Gboard-like Blue Keyboard */
+  .gboard {
+    background: linear-gradient(180deg, #102a5c 0%, #0b1e45 100%);
+    border: 1px solid rgba(125, 211, 252, 0.25);
+    border-radius: 22px 22px 16px 16px;
+    padding: 8px 8px 10px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+  }
+  .toolbar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    padding: 2px 4px 8px;
+  }
+  .tool-btn {
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: #dbeafe;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tool-btn:active, .tool-btn.active {
+    background: rgba(56, 189, 248, 0.22);
+    color: #7dd3fc;
+  }
+  .tool-btn.listening {
+    background: #2563eb;
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+  }
+  .undo-pill {
+    width: 38px;
+    height: 34px;
+    border-radius: 14px;
+    background: rgba(37, 99, 235, 0.28);
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    color: #eff6ff;
+    font-size: 18px;
+    justify-self: end;
+  }
+
+  .keys-area {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    padding: 2px 0 6px;
+  }
+  .key {
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: #f0f9ff;
+    font-size: 19px;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s ease, transform 0.06s ease;
+  }
+  .key:active {
+    background: rgba(56, 189, 248, 0.32);
+    transform: scale(0.94);
+  }
+  .key-del {
+    color: #bae6fd;
+    background: rgba(14, 165, 233, 0.16);
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  .bottom-bar {
+    display: grid;
+    grid-template-columns: 1.35fr 0.75fr 0.85fr 2.4fr 1.15fr 1.25fr;
+    gap: 6px;
+    align-items: center;
+    margin-top: 4px;
+  }
+  .pill-btn {
+    height: 42px;
+    border: none;
+    border-radius: 999px;
+    background: #173a7a;
+    color: #e0f2fe;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pill-btn:active, .pill-btn.active {
+    background: #38bdf8;
+    color: #061830;
+  }
+  .icon-flat {
+    height: 42px;
+    border: none;
+    background: transparent;
+    color: #bae6fd;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+  .icon-flat:active { background: rgba(56, 189, 248, 0.2); }
+  .space-pill {
+    height: 42px;
+    border: none;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #0b2559;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .space-pill:active { background: #bae6fd; }
+  .cursor-box {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #93c5fd;
+    font-size: 14px;
+  }
+  .cursor-btn {
+    border: none;
+    background: transparent;
+    color: #bfdbfe;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .enter-pill {
+    height: 42px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+  }
+  .enter-pill:active { transform: scale(0.96); }
+
+  .status-line {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 11px;
+    color: #93c5fd;
+  }
+  .gesture-bar {
+    width: 115px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(224, 242, 254, 0.55);
+    margin: 8px auto 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-wrap">
+  <div class="editor-card">
+    <div class="editor-top">
+      <span id="modeBadge">বাংলা • Gboard Blue</span>
+      <div class="mini-actions">
+        <button class="mini-btn" onclick="pasteText()">Paste</button>
+        <button class="mini-btn" onclick="copyText()">Copy</button>
+        <button class="mini-btn" onclick="clearText()">Clear</button>
+      </div>
+    </div>
+    <textarea id="display" placeholder="এখানে টাইপ করুন বা ভয়েস চাপুন..."></textarea>
+  </div>
+
+  <div class="gboard">
+    <div class="toolbar">
+      <button class="tool-btn" title="Quick Menu" onclick="toggleSym()">::</button>
+      <button class="tool-btn" id="topEmojiBtn" title="Emoji" onclick="toggleEmoji()">☺</button>
+      <button class="tool-btn" id="micBtn" title="Voice" onclick="toggleVoice()">🎙</button>
+      <button class="tool-btn" title="Stickers" onclick="insertText('✨')">🖼</button>
+      <button class="tool-btn undo-pill" title="Undo" onclick="undoText()">↩</button>
+    </div>
+
+    <div class="keys-area" id="keysArea"></div>
+
+    <div class="bottom-bar">
+      <button class="pill-btn" id="symBtn" onclick="toggleSym()">?১২৩</button>
+      <button class="icon-flat" onclick="toggleEmoji()">☺</button>
+      <button class="icon-flat" onclick="switchLang()">🌐</button>
+      <button class="space-pill" id="spaceBtn" onclick="insertText(' ')">বাংলা</button>
+      <div class="cursor-box">
+        <button class="cursor-btn" onclick="moveCursor(-1)">◀</button>
+        <span>|</span>
+        <button class="cursor-btn" onclick="moveCursor(1)">▶</button>
+      </div>
+      <button class="enter-pill" onclick="insertText('\n')">↵</button>
+    </div>
+
+    <div class="status-line" id="statusLine">গ্লোব বাটনে বাংলা/ইংরেজি বদলান • ভয়েসের জন্য Chrome/HTTPS প্রয়োজন</div>
+    <div class="gesture-bar"></div>
+  </div>
+</div>
+
+<script>
+  const layouts = {
+    bn: [
+      'অ','আ','ই','ঈ','উ','ঊ','এ','ঐ','ও','ঔ',
+      'ক','খ','গ','ঘ','ঙ','চ','ছ','জ','ঝ','ঞ',
+      'ট','ঠ','ড','ঢ','ণ','ত','থ','দ','ধ','ন',
+      'প','ফ','ব','ভ','ম','য','র','ল','শ','ষ',
+      'স','হ','ড়','ঢ়','য়','ৎ','ং','ঃ','ঁ','্',
+      'া','ি','ী','ু','ূ','ৃ','ে','ৈ','ো','ৌ'
+    ],
+    en: [
+      'q','w','e','r','t','y','u','i','o','p',
+      'a','s','d','f','g','h','j','k','l','@',
+      'z','x','c','v','b','n','m',',','.','?',
+      '1','2','3','4','5','6','7','8','9','0'
+    ],
+    sym: [
+      '১','২','৩','৪','৫','৬','৭','৮','৯','০',
+      '1','2','3','4','5','6','7','8','9','0',
+      '!','@','#','$','%','^','&','*','(',')',
+      '-','_','=','+','/','\\','|',':',';','\'',
+      '"','<','>','[',']','{','}','~','`','।'
+    ],
+    emoji: [
+      '😀','😂','🥰','😎','🤩','🤔','😭','😡','👍','👎',
+      '🙏','👏','💪','🔥','❤️','💙','✨','🎉','🚀','💯',
+      '✅','⚡','🌙','☀️','⚽','🏆','🎯','📌','💬','🤖'
+    ]
+  };
+
+  let mode = 'bn';
+  let lang = 'bn';
+  let historyStack = [];
+
+  const display = document.getElementById('display');
+  const keysArea = document.getElementById('keysArea');
+  const spaceBtn = document.getElementById('spaceBtn');
+  const modeBadge = document.getElementById('modeBadge');
+  const symBtn = document.getElementById('symBtn');
+  const topEmojiBtn = document.getElementById('topEmojiBtn');
+  const micBtn = document.getElementById('micBtn');
+  const statusLine = document.getElementById('statusLine');
+
+  function pushHistory() {
+    historyStack.push(display.value);
+    if (historyStack.length > 40) historyStack.shift();
+  }
+
+  function renderKeys() {
+    keysArea.innerHTML = '';
+    const list = layouts[mode];
+    list.forEach(ch => {
+      const btn = document.createElement('button');
+      btn.className = 'key';
+      btn.textContent = ch;
+      btn.onclick = () => insertText(ch);
+      keysArea.appendChild(btn);
+    });
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'key key-del';
+    delBtn.textContent = '⌫';
+    delBtn.style.gridColumn = 'span 2';
+    delBtn.onclick = backspace;
+    keysArea.appendChild(delBtn);
+
+    spaceBtn.textContent = lang === 'bn' ? 'বাংলা' : 'English';
+    symBtn.classList.toggle('active', mode === 'sym');
+    topEmojiBtn.classList.toggle('active', mode === 'emoji');
+
+    const names = {
+      bn: 'বাংলা • Gboard Blue',
+      en: 'English • Gboard Blue',
+      sym: '?১২৩ / চিহ্ন • Gboard Blue',
+      emoji: 'ইমোজি • Gboard Blue'
+    };
+    modeBadge.textContent = names[mode];
+  }
+
+  function insertText(text) {
+    pushHistory();
+    const s = display.selectionStart ?? display.value.length;
+    const e = display.selectionEnd ?? display.value.length;
+    display.value = display.value.slice(0, s) + text + display.value.slice(e);
+    display.focus();
+    const pos = s + text.length;
+    display.setSelectionRange(pos, pos);
+  }
+
+  function backspace() {
+    pushHistory();
+    const s = display.selectionStart ?? display.value.length;
+    const e = display.selectionEnd ?? display.value.length;
+    if (s !== e) {
+      display.value = display.value.slice(0, s) + display.value.slice(e);
+      display.setSelectionRange(s, s);
+    } else if (s > 0) {
+      display.value = display.value.slice(0, s - 1) + display.value.slice(e);
+      display.setSelectionRange(s - 1, s - 1);
+    }
+    display.focus();
+  }
+
+  function undoText() {
+    if (!historyStack.length) return;
+    display.value = historyStack.pop();
+    display.focus();
+    statusLine.textContent = 'Undo সম্পন্ন হয়েছে।';
+  }
+
+  function moveCursor(delta) {
+    const pos = Math.max(0, Math.min(display.value.length, (display.selectionStart ?? display.value.length) + delta));
+    display.focus();
+    display.setSelectionRange(pos, pos);
+  }
+
+  function switchLang() {
+    lang = lang === 'bn' ? 'en' : 'bn';
+    mode = lang;
+    renderKeys();
+  }
+
+  function toggleSym() {
+    mode = mode === 'sym' ? lang : 'sym';
+    renderKeys();
+  }
+
+  function toggleEmoji() {
+    mode = mode === 'emoji' ? lang : 'emoji';
+    renderKeys();
+  }
+
+  function clearText() {
+    pushHistory();
+    display.value = '';
+    display.focus();
+  }
+
+  async function copyText() {
+    if (!display.value) return;
+    try {
+      await navigator.clipboard.writeText(display.value);
+      statusLine.textContent = 'কপি হয়েছে!';
+    } catch {
+      display.select();
+      document.execCommand('copy');
+      statusLine.textContent = 'কপি হয়েছে!';
+    }
+  }
+
+  async function pasteText() {
+    try {
+      const txt = await navigator.clipboard.readText();
+      insertText(txt);
+      statusLine.textContent = 'পেস্ট হয়েছে!';
+    } catch {
+      statusLine.textContent = 'বক্সে চেপে ধরে Paste করুন।';
+    }
+  }
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  let listening = false;
+
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.interimResults = false;
+    recognition.onresult = (e) => {
+      const spoken = e.results[0][0].transcript;
+      insertText((display.value && !display.value.endsWith(' ') ? ' ' : '') + spoken);
+      statusLine.textContent = 'ভয়েস থেকে লেখা যুক্ত হয়েছে।';
+    };
+    recognition.onerror = () => {
+      statusLine.textContent = 'মাইক্রোফোন অনুমতি বা নেটওয়ার্ক চেক করুন।';
+    };
+    recognition.onend = () => {
+      listening = false;
+      micBtn.classList.remove('listening');
+    };
+  }
+
+  function toggleVoice() {
+    if (!recognition) {
+      statusLine.textContent = 'এই ব্রাউজারে ভয়েস টাইপিং সাপোর্ট নেই।';
+      return;
+    }
+    if (listening) {
+      recognition.stop();
+      return;
+    }
+    recognition.lang = lang === 'bn' ? 'bn-BD' : 'en-US';
+    listening = true;
+    micBtn.classList.add('listening');
+    statusLine.textContent = lang === 'bn' ? 'বাংলায় বলুন...' : 'Speak in English...';
+    recognition.start();
+  }
+
+  renderKeys();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grok Blue AI + Keyboard</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #1d4ed8 0%, #091733 65%, #040b18 100%);
+    color: #f0f9ff;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+  }
+  .app {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card {
+    background: rgba(11, 29, 64, 0.92);
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.45);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand { font-weight: 700; font-size: 16px; color: #7dd3fc; }
+  .controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .input-sm, .select-sm {
+    background: #071329;
+    color: #e0f2fe;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 12px;
+    outline: none;
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #fff;
+  }
+  .btn.ghost {
+    background: #132d5e;
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    color: #bae6fd;
+  }
+  .btn.active { background: #38bdf8; color: #05162b; }
+
+  .chat-box {
+    height: 270px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    background: #071329;
+    border-radius: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    margin-top: 8px;
+  }
+  .msg {
+    max-width: 86%;
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .msg.user { align-self: flex-end; background: #1d4ed8; color: #fff; }
+  .msg.ai { align-self: flex-start; background: #122a57; border: 1px solid rgba(125,211,252,0.25); }
+  .msg img { max-width: 180px; border-radius: 10px; display: block; margin-top: 6px; }
+
+  .composer { display: flex; gap: 6px; margin-top: 8px; align-items: flex-end; }
+  #promptInput {
+    flex: 1;
+    min-height: 54px;
+    max-height: 120px;
+    background: #071329;
+    color: #fff;
+    border: 1.5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-size: 15px;
+    outline: none;
+    resize: vertical;
+  }
+  .preview-img { max-height: 64px; border-radius: 8px; display: none; margin-top: 6px; }
+
+  /* Blue Gboard Style */
+  .gboard {
+    background: linear-gradient(180deg, #102a5c 0%, #0b1e45 100%);
+    border: 1px solid rgba(125, 211, 252, 0.25);
+    border-radius: 20px;
+    padding: 8px;
+  }
+  .keys-area { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .key {
+    height: 38px;
+    border: none;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.05);
+    color: #f0f9ff;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .key:active { background: #38bdf8; color: #05162b; }
+  .bottom-bar { display: grid; grid-template-columns: 1fr 1fr 2.4fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .pill { height: 38px; border: none; border-radius: 999px; font-weight: 700; cursor: pointer; background: #173a7a; color: #e0f2fe; }
+  .space { background: #eff6ff; color: #0b2559; }
+  .send-pill { background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; }
+  .status { font-size: 11px; color: #93c5fd; margin-top: 6px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="card">
+    <div class="header">
+      <div class="brand">⚡ Grok Blue AI</div>
+      <div class="controls">
+        <input class="input-sm" id="apiKeyInput" type="password" placeholder="xAI API Key (ঐচ্ছিক)">
+        <select class="select-sm" id="modeSelect">
+          <option value="assist">ব্যক্তিগত সাহায্য</option>
+          <option value="translate_bn">অনুবাদ → বাংলা</option>
+          <option value="translate_en">অনুবাদ → English</option>
+        </select>
+        <button class="btn ghost" id="ttsBtn" onclick="toggleTTS()">🔊 ভয়েস অন</button>
+        <button class="btn ghost" onclick="clearMemory()">হিস্ট্রি মুছুন</button>
+      </div>
+    </div>
+
+    <div class="chat-box" id="chatBox"></div>
+    <img id="imgPreview" class="preview-img" alt="Preview">
+
+    <div class="composer">
+      <textarea id="promptInput" placeholder="লিখুন, ছবি দিন বা ভয়েসে কথা বলুন..."></textarea>
+      <div style="display:flex; flex-direction:column; gap:5px;">
+        <button class="btn ghost" onclick="document.getElementById('imgInput').click()">📷 ছবি</button>
+        <button class="btn ghost" id="micBtn" onclick="toggleVoice()">🎙️</button>
+      </div>
+    </div>
+    <input type="file" id="imgInput" accept="image/*" capture="environment" hidden onchange="handleImage(event)">
+  </div>
+
+  <div class="gboard">
+    <div class="keys-area" id="keysArea"></div>
+    <div class="bottom-bar">
+      <button class="pill" onclick="switchLang()">🌐 বাং/EN</button>
+      <button class="pill" onclick="toggleEmoji()">😊</button>
+      <button class="pill space" id="spaceBtn" onclick="insertText(' ')">বাংলা</button>
+      <button class="pill" onclick="backspace()">⌫</button>
+      <button class="pill send-pill" onclick="sendMessage()">Send</button>
+    </div>
+    <div class="status" id="status">দৈনন্দিন কাজের হিস্ট্রি লোকাল মেমরিতে সংরক্ষিত হচ্ছে।</div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'grok_blue_ai_history_v1';
+  const layouts = {
+    bn: ['অ','আ','ই','ঈ','উ','ঊ','এ','ঐ','ও','ঔ','ক','খ','গ','ঘ','ঙ','চ','ছ','জ','ঝ','ঞ','ট','ঠ','ড','ঢ','ণ','ত','থ','দ','ধ','ন','প','ফ','ব','ভ','ম','য','র','ল','শ','ষ','স','হ','ড়','ঢ়','য়','ৎ','ং','ঃ','ঁ','্','া','ি','ী','ু','ূ','ৃ','ে','ৈ','ো','ৌ'],
+    en: ['q','w','e','r','t','y','u','i','o','p','a','s','d','f','g','h','j','k','l','@','z','x','c','v','b','n','m',',','.','?','1','2','3','4','5','6','7','8','9','0'],
+    emoji: ['😀','😂','🥰','😎','🤔','🙏','🔥','❤️','💙','✨','🚀','💯','✅','📷','🎙️','🌐']
+  };
+
+  let lang = 'bn';
+  let showEmoji = false;
+  let ttsEnabled = true;
+  let attachedImageBase64 = null;
+  let history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+  const chatBox = document.getElementById('chatBox');
+  const promptInput = document.getElementById('promptInput');
+  const keysArea = document.getElementById('keysArea');
+  const statusEl = document.getElementB
